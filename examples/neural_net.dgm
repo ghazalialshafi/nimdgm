@@ -1,0 +1,16 @@
+# Neural-network architecture: each layer is a card; widths follow the content
+diagram "Small CNN classifier" {
+  direction LR
+  theme dark_slate
+  spacing ranks=48
+
+  node inp "Input" shape=card role=observed row="shape|28×28×1"
+  node c1 "Conv2D" shape=card role=exposure row="filters|32" row="kernel|3×3" row="activation|ReLU"
+  node p1 "MaxPool" shape=card role=process row="pool|2×2"
+  node c2 "Conv2D" shape=card role=exposure row="filters|64" row="kernel|3×3" row="activation|ReLU"
+  node fl "Flatten" shape=card role=process row="units|3136"
+  node fc "Dense" shape=card role=latent row="units|128" row="activation|ReLU" row="dropout|0.5"
+  node out "Softmax" shape=card role=outcome row="classes|10"
+
+  inp -> c1 -> p1 -> c2 -> fl -> fc -> out
+}

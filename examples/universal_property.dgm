@@ -1,0 +1,17 @@
+# Product: the unique arrow $\langle f,g \rangle$ makes everything commute; equality and adjunction arrows
+diagram "Universal property of the product" {
+  layout grid
+  spacing nodes=100 ranks=80
+
+  node X "$X$" cell=1,0
+  node A "$A$" cell=0,1
+  node P "$A \times B$" cell=1,1
+  node B "$B$" cell=2,1
+
+  X -> A "$f$"
+  X -> B "$g$"
+  X -> P "$\exists!\,\langle f,g\rangle$" style=dashed side=left
+  P -> A "$\pi_1$"
+  P -> B "$\pi_2$"
+  P -> P "$\mathrm{id}$"
+}

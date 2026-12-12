@@ -1,0 +1,29 @@
+# Mediation model with classes, fan-in/fan-out lists, wrapped labels, a nested group with its own direction
+diagram "Mediation of the training effect on job performance" {
+  direction LR
+  theme okabe_ito
+  wrap 150
+  legend title="Key" latent="Latent construct"
+
+  class manifest shape=rectangle role=observed
+  class factor role=latent
+
+  group measurement "Measurement model" direction=TB padding=16 {
+    group motiv "Motivation indicators" dashed {
+      node m1 "Intrinsic interest in the work itself" class=manifest
+      node m2 "Persistence on difficult tasks" class=manifest
+    }
+    node Motivation "Work motivation" class=factor
+  }
+  node Training "Training programme" role=exposure
+  node Perf "Job performance" role=outcome subtitle="supervisor rating" metric="R²|0.41"
+  node Tenure "Tenure" role=confounder
+
+  m1, m2 -> Motivation
+  Training -> Motivation "a = 0.52"
+  Motivation -> Perf "b = 0.38"
+  Training -> Perf "c' = 0.11" style=dashed
+  Tenure -> Training, Perf
+  Motivation -> Motivation
+  Training <-> Tenure
+}

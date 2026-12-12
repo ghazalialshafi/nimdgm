@@ -1,0 +1,23 @@
+# A mini U-Net: encoder, bottleneck, decoder; concat merges the skip connections (channel axis = 0)
+network "Mini U-Net" {
+  theme okabe_ito
+  legend
+
+  input img shape=1x64x64
+  conv e1 out=16 k=3 p=1
+  maxpool d1 k=2
+  conv e2 out=32 k=3 p=1
+  maxpool d2 k=2
+  conv mid out=64 k=3 p=1
+  upsample u2 scale=2
+  concat m2 axis=0
+  conv dec2 out=32 k=3 p=1
+  upsample u1 scale=2
+  concat m1 axis=0
+  conv dec1 out=16 k=3 p=1
+  conv head out=1 k=1
+
+  img -> e1 -> d1 -> e2 -> d2 -> mid -> u2 -> m2 -> dec2 -> u1 -> m1 -> dec1 -> head
+  e2 -> m2
+  e1 -> m1
+}

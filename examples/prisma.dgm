@@ -1,0 +1,16 @@
+# PRISMA 2020 flow diagram built from cards with aligned counts
+diagram "PRISMA flow" {
+  direction TB
+  theme academic_blue
+
+  node ident "Identification" shape=card row="Records from databases|n = 2,431" row="Records from registers|n = 318"
+  node dup "Duplicates removed" shape=card role=process row="Duplicate records|n = 612"
+  node screen "Screening" shape=card section="Title & abstract" row="Records screened|n = 2,137" row="Records excluded|n = 1,904"
+  node elig "Eligibility" shape=card section="Full text" row="Reports assessed|n = 233" row="Wrong population|n = 71" row="Wrong outcome|n = 96"
+  node incl "Included" shape=card role=outcome row="Studies included|n = 66"
+
+  ident -> screen
+  ident -> dup
+  screen -> elig
+  elig -> incl
+}

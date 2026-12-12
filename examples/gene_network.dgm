@@ -1,0 +1,37 @@
+# Gene-regulatory network: compartments, activation / inhibition, autoregulation, feedback
+diagram "Cell-cycle checkpoint network" {
+  direction TB
+  theme publication_bw
+  legend inhibition="Inhibits" undirected="Binds" bidirectional="Mutual regulation"
+
+  class gene shape=oval
+  class kinase shape=roundedrect role=process
+
+  node signal "Growth factor" role=annotation
+  group membrane "Membrane" {
+    node receptor "RTK receptor" class=kinase
+  }
+  group cytoplasm "Cytoplasm" {
+    node ras "RAS" class=gene
+    node erk "ERK" class=kinase
+    group nucleus "Nucleus" dashed {
+      node myc "MYC" class=gene role=exposure
+      node cycd "Cyclin D" class=gene
+      node rb "RB" class=gene role=adjusted
+      node e2f "E2F" class=gene
+      node p21 "p21" class=gene role=outcome
+    }
+  }
+
+  signal -> receptor "ligand"
+  receptor -> ras -> erk -> myc
+  myc -> cycd "induces"
+  cycd -| rb "phosphorylates"
+  rb -| e2f
+  e2f -> cycd
+  p21 -| cycd
+  myc -> myc
+  p21 -| p21 side=right
+  e2f <-> myc
+  rb -- e2f
+}

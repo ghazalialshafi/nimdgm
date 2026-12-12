@@ -1,0 +1,24 @@
+# LeNet-style classifier, compact style: tensor shapes ride on the edges
+network "LeNet-style classifier" {
+  direction LR
+  style compact
+  theme academic_blue
+  legend
+
+  input img shape=1x28x28
+  conv c1 out=6 k=5 p=2
+  relu a1
+  maxpool p1 k=2
+  conv c2 out=16 k=5
+  relu a2
+  maxpool p2 k=2
+  flatten fl
+  linear f1 out=120
+  relu a3
+  linear f2 out=84
+  relu a4
+  linear f3 out=10
+  softmax prob
+
+  img -> c1 -> a1 -> p1 -> c2 -> a2 -> p2 -> fl -> f1 -> a3 -> f2 -> a4 -> f3 -> prob
+}

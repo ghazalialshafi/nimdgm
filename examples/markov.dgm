@@ -1,0 +1,19 @@
+# Three-state Markov chain: self-transitions are teardrops on the free side of each state
+diagram "Weather Markov chain" {
+  direction LR
+  theme okabe_ito
+
+  node sun "Sunny" shape=circle role=exposure
+  node cloud "Cloudy" shape=circle role=observed
+  node rain "Rainy" shape=circle role=outcome
+
+  sun -> sun "0.7"
+  cloud -> cloud "0.4"
+  rain -> rain "0.5"
+  sun -> cloud "0.2"
+  cloud -> sun "0.3"
+  cloud -> rain "0.3"
+  rain -> cloud "0.3"
+  sun -> rain "0.1" route=curved
+  rain -> sun "0.2" route=curved
+}

@@ -1,0 +1,24 @@
+# Signalling / gene-regulatory pathway with inhibition (⊣) and compartments
+diagram "p53 / Mdm2 feedback" {
+  direction TB
+  theme academic_blue
+
+  group cyto "Cytoplasm" {
+    node DNAdmg "DNA damage" role=process
+    node ATM "ATM" shape=oval
+  }
+  group nuc "Nucleus" dashed {
+    node p53 "p53" role=exposure shape=circle
+    node mdm2 "Mdm2" shape=oval
+    node p21 "p21" shape=oval
+    node arrest "Cell-cycle\narrest" role=outcome shape=hexagon
+  }
+
+  DNAdmg -> ATM "activates"
+  ATM -> p53
+  p53 -> mdm2 "transcribes"
+  mdm2 -| p53 "degrades"
+  p53 -> p21
+  p21 -> arrest
+  p53 --> p53 side=top
+}

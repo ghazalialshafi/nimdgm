@@ -1,0 +1,15 @@
+# DFA over {0,1} accepting binary numbers divisible by 3 ($q_i$ = remainder $i$)
+diagram "DFA: binary multiples of 3" {
+  direction LR
+  theme publication_bw
+  node q0 "$q_0$" shape=circle start=true accept=true
+  node q1 "$q_1$" shape=circle
+  node q2 "$q_2$" shape=circle
+
+  q0 -> q0 "0"
+  q0 -> q1 "1"
+  q1 -> q0 "0"
+  q1 -> q2 "1"
+  q2 -> q1 "0"
+  q2 -> q2 "1"
+}

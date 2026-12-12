@@ -1,0 +1,17 @@
+# A ResNet basic block: shapes and parameter counts are inferred, the skip connection is dashed
+network "ResNet-18 basic block" {
+  theme okabe_ito
+  legend
+
+  input x shape=64x56x56
+  conv c1 out=64 k=3 p=1 bias=false
+  batchnorm bn1
+  relu r1
+  conv c2 out=64 k=3 p=1 bias=false
+  batchnorm bn2
+  add sum
+  relu out
+
+  x -> c1 -> bn1 -> r1 -> c2 -> bn2 -> sum -> out
+  x -> sum
+}

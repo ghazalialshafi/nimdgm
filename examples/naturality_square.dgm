@@ -1,0 +1,15 @@
+# A naturality square, an exact sequence, and a universal property: commutative diagrams on a grid
+diagram "Naturality of $\eta : F \Rightarrow G$" {
+  layout grid
+  spacing nodes=110 ranks=90
+
+  node FA "$F(A)$" cell=0,0
+  node FB "$F(B)$" cell=1,0
+  node GA "$G(A)$" cell=0,1
+  node GB "$G(B)$" cell=1,1
+
+  FA -> FB "$F(f)$"
+  GA -> GB "$G(f)$"
+  FA -> GA "$\eta_A$"
+  FB -> GB "$\eta_B$"
+}

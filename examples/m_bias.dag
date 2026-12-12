@@ -1,0 +1,14 @@
+# M-bias (dagitty syntax): adjusting for the pre-treatment variable M OPENS a path.
+# Render with:  nimdgm --analyze=paths,adjustment --report examples/m_bias.dag m_bias.png
+dag M_bias {
+  U1 [latent, pos="0,0"]
+  U2 [latent, pos="2,0"]
+  M  [adjusted, pos="1,0.45", label="M (conditioned)"]
+  X  [exposure, pos="0,1"]
+  Y  [outcome, pos="2,1"]
+  U1 -> X
+  U1 -> M
+  U2 -> M
+  U2 -> Y
+  X -> Y
+}

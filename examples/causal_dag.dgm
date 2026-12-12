@@ -1,0 +1,24 @@
+# Causal DAG: exposure -> outcome with a confounder and a conditioned (adjusted) variable
+diagram "Smoking and lung cancer" {
+  direction LR
+  theme okabe_ito
+  legend exposure="Exposure (smoking)" bidirectional="Common cause / association" dashed="Weaker path"
+
+  node Age "Age" role=confounder badge="Z"
+  node SES "Socio-economic\nstatus" role=confounder
+  node X "Smoking" role=exposure
+  node M "Tar deposits" role=observed
+  node S "Screening" role=adjusted badge="S=1"
+  node Y "Lung cancer" role=outcome
+
+  Age -> X
+  Age -> Y
+  SES -> X
+  SES -> Y style=dashed
+  X -> M "mediator"
+  M -> Y
+  X -> Y "direct effect" style=dashed
+  Y -> S
+  X -> S
+  Age <-> SES
+}

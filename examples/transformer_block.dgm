@@ -1,0 +1,20 @@
+# A pre-norm Transformer encoder block; $d_{model} = 512$, 8 heads, feed-forward width 2048
+network "Transformer encoder block" {
+  theme okabe_ito
+  legend
+
+  input tokens shape=128
+  embedding emb vocab=30000 dim=512
+  layernorm ln1
+  attention attn heads=8
+  add res1
+  layernorm ln2
+  linear ff1 out=2048
+  gelu act
+  linear ff2 out=512
+  add res2
+
+  tokens -> emb -> ln1 -> attn -> res1 -> ln2 -> ff1 -> act -> ff2 -> res2
+  emb -> res1
+  res1 -> res2
+}

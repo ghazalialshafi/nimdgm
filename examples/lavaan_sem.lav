@@ -1,0 +1,8 @@
+# nimdgm: analyze sem
+# nimdgm: title "Three-factor model with a structural part (lavaan syntax)"
+# Measurement model
+visual  =~ x1 + x2 + x3
+textual =~ x4 + x5 + x6
+speed   =~ x7 + x8 + x9
+# Structural part
+speed ~ visual + textual

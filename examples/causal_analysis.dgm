@@ -1,0 +1,25 @@
+# Does smoking cause lung cancer?  Causal analysis drawn on the model itself.
+diagram "Smoking and lung cancer: what to adjust for" {
+  direction LR
+  node Smoking "Smoking" role=exposure
+  node Cancer "Lung cancer" role=outcome
+  node Tar "Tar deposits" role=observed
+  node Age "Age" role=observed
+  node SES "Socio-economic\nstatus" role=observed
+  node Gene "Genotype" role=latent
+  node Screen "Screening" role=observed
+  node Price "Tobacco tax" role=observed
+
+  Price -> Smoking
+  Smoking -> Tar -> Cancer
+  Age -> Smoking
+  Age -> Cancer
+  SES -> Smoking
+  SES -> Cancer
+  Gene -> Smoking
+  Gene -> Cancer
+  Smoking -> Screen
+  Cancer -> Screen
+
+  analyze paths adjustment instruments
+}

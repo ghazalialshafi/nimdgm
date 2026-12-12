@@ -1,0 +1,18 @@
+# Inline math in labels: $...$ is typeset (Greek, fractions, sums, matrices); \$ is a literal dollar
+diagram "Logistic regression with $L_2$ regularisation" {
+  direction LR
+  theme okabe_ito
+  wrap 190
+
+  node x "Features" subtitle="$x \in \mathbb{R}^d$" role=observed
+  node z "Linear score" subtitle="$z = w^\top x + b$" role=process shape=roundedrect
+  node s "Sigmoid" subtitle="$\sigma(z) = \frac{1}{1 + e^{-z}}$" role=latent
+  node L "Loss" role=outcome shape=card row="$\mathcal{L}(w)$|$-\frac{1}{n}\sum_{i=1}^{n} y_i \log \hat{y}_i$" row="$\lambda\|w\|_2^2$|0.01"
+  node W "Weights" subtitle="$W = \begin{pmatrix} w_{11} & w_{12} \\ w_{21} & w_{22} \end{pmatrix}$" role=constant shape=rectangle
+
+  x -> z "$\times W$"
+  W -> z
+  z -> s "$\sigma$"
+  s -> L "$\hat{y}$"
+  L -> W "$\nabla_w \mathcal{L}$" style=dashed
+}
