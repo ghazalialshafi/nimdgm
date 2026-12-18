@@ -283,11 +283,12 @@ proc emit(n: Node, o: var string) =
 
 proc toSvg*(root: Node, w, h: int, bg: array[4, uint8],
             fontFamily = "'DejaVu Sans', Verdana, 'Trebuchet MS', Arial, sans-serif",
-            textMode = stPaths): string =
+            textMode = stPaths, physW = "", physH = ""): string =
+  ## physW / physH: CSS lengths for the width / height attributes (e.g. \"85mm\"); the viewBox stays w x h user units.
   cx = Ctx(mode: textMode, fontFamily: fontFamily)
   var body = ""
   emit(root, body)
-  result = &"<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"{w}\" height=\"{h}\" viewBox=\"0 0 {w} {h}\" role=\"img\">\n"
+  result = &"<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"{(if physW.len > 0: physW else: $w)}\" height=\"{(if physH.len > 0: physH else: $h)}\" viewBox=\"0 0 {w} {h}\" role=\"img\">\n"
   if cx.defs.len > 0: result.add "<defs>\n" & cx.defs & "</defs>\n"
   result.add body
   result.add "</svg>\n"

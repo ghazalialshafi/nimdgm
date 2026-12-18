@@ -14,8 +14,8 @@ Nim code ─► core/builder ─────────┴─► GraphIR (core/
 
 | layer | files | knows about |
 |---|---|---|
-| engine | `src/engine/*` (`purevg`, `gfx`, `svg`, `pdf`, `ttfsubset`, `png`, `gif`, `textmetrics`, `emoji`, `color`) | pixels, vectors, fonts |
-| core | `src/core/*` | the IR, layout, routing, painting, themes |
+| engine | `src/engine/*` (`purevg`, `gfx`, `svg`, `pdf`, `ttfsubset`, `png`, `pngdec`, `imgdiff`, `gif`, `cvd`, `textmetrics`, `emoji`, `color`) | pixels, vectors, fonts |
+| core | `src/core/*` | the IR, layout, routing, painting, themes; `render` (`computeFit`: output size), `lint` (figure checks), `journal` (lengths, presets) |
 | diagrams | `src/diagrams/*` | one input language each |
 | layout | `dagre_nim/` | layered graph layout only |
 

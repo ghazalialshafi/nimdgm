@@ -60,7 +60,9 @@ Raster size is the real limit: a 1,000-node graph is 12,397 x 16,158 px at scale
 
 ## Known limits
 * `bidir` at 5,000 nodes (7.9 s) and `nested` at 5,000 nodes (373 MB) are the weakest spots left; dense random graphs produce
-  gigantic layouts that no index can make cheap.
+  gigantic layouts that no index can make cheap. Measured in 0.11.0 (SVG, this 4 GB machine): `dense` (about 6 edges per node) needs 258 MB at
+  1,000 nodes, 891 MB at 2,000 and 1.9 GB at 3,000, and 5,000 nodes is killed by the operating system. Memory grows roughly quadratically
+  with the node count there; the `--lint` pass costs about as much as one render, so it hits the same wall.
 * Rasterising runs at roughly 40 MP/s on this machine and PNG encoding at 30 MP/s; bands are independent, so multithreading would
   scale on a multi-core machine, but PureVG keeps global state (font cache) and this was not attempted.
 * Edge routing and label placement are still greedy heuristics: faster does not mean better routes.

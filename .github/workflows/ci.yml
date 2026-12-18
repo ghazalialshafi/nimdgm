@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  test:
+    name: build and test (Linux, Nim 2.2.12)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Nim
+        uses: jiro4989/setup-nim-action@v2
+        with:
+          nim-version: '2.2.12'
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build the command-line tool
+        run: ./build.sh
+
+      - name: The binary links only libc and libm
+        run: |
+          ldd bin/nimdgm
+          extra=$(ldd bin/nimdgm | awk '{print $1}' | grep -v -E '^(linux-vdso|libc\.so|libm\.so|/lib64/ld-linux)' || true)
+          if [ -n "$extra" ]; then echo "unexpected shared libraries: $extra"; exit 1; fi
+
+      - name: Run every test suite (prints real counts)
+        run: |
+          set -o pipefail
+          tools/run_tests.sh | tee test-report.txt
+          { echo '### Test results'; echo '```'; cat test-report.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+        env:
+          NIMDGM_GOLDEN_OUT: ${{ runner.temp }}/golden_diff
+
+      - name: Upload golden-image differences
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: golden-diff
+          path: ${{ runner.temp }}/golden_diff
+          if-no-files-found: ignore
+
+      - name: Smoke test, journal-sized outputs
+        run: |
+          bin/nimdgm --preset=nature-1col --lint examples/causal_dag.dgm /tmp/fig.pdf
+          bin/nimdgm --width=3.5in --dpi=600 examples/causal_dag.dgm /tmp/fig.png
+          bin/nimdgm --simulate=deuteranopia examples/causal_dag.dgm /tmp/preview.png

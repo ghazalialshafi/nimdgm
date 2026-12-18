@@ -33,6 +33,8 @@ type
     ax*, ay*: float
     svg*: string
     pw*, ph*: float
+    tag*: string         ## owner for diagnostics only ("node A", "edge A -> B", "mask"): never written to any output
+    glyph*: bool         ## part of a typeset formula (rules, radicals, dots): not a diagram line, ignored by line-width lints
   Pvg_Paint* = Node
 
 

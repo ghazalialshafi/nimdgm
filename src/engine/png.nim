@@ -11,7 +11,7 @@ proc crcTable(): array[256, uint32] =
 
 const crcT = crcTable()
 
-proc crc32(data: openArray[byte], init: uint32 = 0): uint32 =
+proc crc32*(data: openArray[byte], init: uint32 = 0): uint32 =
   var c = init xor 0xFFFFFFFF'u32
   for b in data:
     c = crcT[int((c xor uint32(b)) and 0xFF)] xor (c shr 8)
@@ -106,8 +106,9 @@ type
 const idatChunk = 8 * 1024 * 1024
 
 proc initPngStream*(width, height: int, emit: proc(data: seq[byte]) {.closure.}, bpp = 4,
-                    palette: seq[array[3, byte]] = @[], hasAlpha = false): PngStream =
-  ## bpp = 4: RGBA rows, bpp = 1: palette indices (then `palette` is required).
+                    palette: seq[array[3, byte]] = @[], hasAlpha = false, dpi = 0.0): PngStream =
+  ## bpp = 4: RGBA rows, bpp = 1: palette indices (then `palette` is required). dpi > 0 writes a pHYs chunk (pixels per metre),
+  ## so editors and typesetters place the image at its physical size; dpi = 0 writes none.
   doAssert width > 0 and height > 0
   result.d = initDeflater()
   result.emit = emit
@@ -119,6 +120,11 @@ proc initPngStream*(width, height: int, emit: proc(data: seq[byte]) {.closure.},
   ihdr.add be32(uint32(width)); ihdr.add be32(uint32(height))
   ihdr.add (if bpp == 1: @[8'u8, 3, 0, 0, 0] else: @[8'u8, 6, 0, 0, 0])
   head.addChunk("IHDR", ihdr)
+  if dpi > 0:
+    let ppm = uint32(dpi / 0.0254 + 0.5)
+    var phys: seq[byte]
+    phys.add be32(ppm); phys.add be32(ppm); phys.add 1'u8      # unit 1 = metre
+    head.addChunk("pHYs", phys)
   if bpp == 1:
     var plte: seq[byte]
     for c in palette: plte.add [c[0], c[1], c[2]]
@@ -152,24 +158,24 @@ proc finish*(ps: var PngStream) =
   tail.addChunk("IEND", newSeq[byte]())
   ps.emit(tail)
 
-proc encodePng*(rgba: openArray[byte], width, height: int, colors = 0): seq[byte] =
+proc encodePng*(rgba: openArray[byte], width, height: int, colors = 0, dpi = 0.0): seq[byte] =
   ## Truecolour RGBA (colors = 0) or palette (colors = 2..256) PNG with adaptive filtering + DEFLATE.
   doAssert rgba.len == width * height * 4
   var outp: seq[byte]
   let sink = proc(data: seq[byte]) = outp.add data
   if colors >= 2:
     let pal = quantize(rgba, width, height, colors)
-    var ps = initPngStream(width, height, sink, 1, pal.colors, pal.hasAlpha)
+    var ps = initPngStream(width, height, sink, 1, pal.colors, pal.hasAlpha, dpi)
     if pal.indices.len > 0: ps.addRows(cast[ptr UncheckedArray[byte]](unsafeAddr pal.indices[0]), height)
     ps.finish()
   else:
-    var ps = initPngStream(width, height, sink)
+    var ps = initPngStream(width, height, sink, dpi = dpi)
     if rgba.len > 0: ps.addRows(cast[ptr UncheckedArray[byte]](unsafeAddr rgba[0]), height)
     ps.finish()
   outp
 
-proc writePng*(path: string, rgba: openArray[byte], width, height: int, colors = 0) =
-  let data = encodePng(rgba, width, height, colors)
+proc writePng*(path: string, rgba: openArray[byte], width, height: int, colors = 0, dpi = 0.0) =
+  let data = encodePng(rgba, width, height, colors, dpi)
   let f = open(path, fmWrite)
   defer: f.close()
   if data.len > 0: discard f.writeBuffer(unsafeAddr data[0], data.len)

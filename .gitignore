@@ -1,0 +1,14 @@
+bin/
+nimcache/
+tests/test_purevg
+tests/test_core
+tests/test_pdf
+tests/test_causal
+tests/test_sem
+tests/test_perf
+__pycache__/
+*.pyc
+dagre_nim/tests/test_additions
+tests/test_journal
+tests/test_golden
+tools/golden

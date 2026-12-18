@@ -1,0 +1,258 @@
+{
+  "version": 1,
+  "note": "SHA-1 of every rendered artefact; PNG of examples are compared against examples/*.png. Re-record with: nim c -r tools/golden.nim update",
+  "cases": {
+    "automaton.pdf": {
+      "sha1": "7a77214710965a0f4f807236b1f63465d3cc3336",
+      "bytes": 18134
+    },
+    "automaton.svg": {
+      "sha1": "bcd58fbcbb85e6df072e1467d7e4f6daa04377b0",
+      "bytes": 12229
+    },
+    "causal_analysis.pdf": {
+      "sha1": "47bacb678bec34877ba72b05508b284c7e7a3d94",
+      "bytes": 19234
+    },
+    "causal_analysis.svg": {
+      "sha1": "abc09366c4a99ac77cd41bc85d99cda67a78ce56",
+      "bytes": 29610
+    },
+    "causal_dag.pdf": {
+      "sha1": "80de3fc0cae0425f53c5140b79f5cf3346fe785f",
+      "bytes": 19093
+    },
+    "causal_dag.svg": {
+      "sha1": "f126076ae1dd7da495fddfe6cdf23f9e0ea0750c",
+      "bytes": 30048
+    },
+    "exact_sequence.pdf": {
+      "sha1": "65e42bd99495434c44e16aa019dcfe51f9d01d66",
+      "bytes": 13721
+    },
+    "exact_sequence.svg": {
+      "sha1": "f7dcbbd57006dfba07bd86a78aaf5a4399ade49b",
+      "bytes": 9604
+    },
+    "gene_network.pdf": {
+      "sha1": "db34d81675a957ba5ae0a0bdfc6c08a1bc411060",
+      "bytes": 21462
+    },
+    "gene_network.svg": {
+      "sha1": "06a574841d1b21fc0dda3949bf0a526ec59ff018",
+      "bytes": 33037
+    },
+    "journal/ieee-2col/lavaan_sem.lint.txt": {
+      "sha1": "f9916e465ab6eede6fdbaf8c4b8f76980e401102",
+      "bytes": 1446
+    },
+    "journal/ieee-2col/lavaan_sem.pdf": {
+      "sha1": "b7d49963626439243f17251d498076f4eecc572a",
+      "bytes": 19305
+    },
+    "journal/ieee-2col/lavaan_sem.png": {
+      "sha1": "1cecd51cac3e7b36bb6535db85f13ef3a3b6032b",
+      "bytes": 193571
+    },
+    "journal/ieee-2col/lavaan_sem.svg": {
+      "sha1": "14b6dadfacb5308bd3910b9e3f40501b2045c679",
+      "bytes": 30968
+    },
+    "journal/nature-1col/causal_dag.lint.txt": {
+      "sha1": "82c3323b93c2d636b0b8abf574dc136e5d741fa6",
+      "bytes": 2390
+    },
+    "journal/nature-1col/causal_dag.pdf": {
+      "sha1": "58537c05c3a32f9ef36bd0a7c42ab9201b5388bb",
+      "bytes": 19109
+    },
+    "journal/nature-1col/causal_dag.png": {
+      "sha1": "c125b83062c1362dfdf334eb34be320c3cc4519f",
+      "bytes": 61830
+    },
+    "journal/nature-1col/causal_dag.svg": {
+      "sha1": "9af808f68a7fc322ff58adeaf6f52ad1541a8f50",
+      "bytes": 30056
+    },
+    "journal/nature-2col/sem.lint.txt": {
+      "sha1": "261ac59b47ae1963674441e3fcbeb389a8773ef0",
+      "bytes": 163
+    },
+    "journal/nature-2col/sem.pdf": {
+      "sha1": "87a1c53ccd88f551576c0e48f11f6bfea754051e",
+      "bytes": 15445
+    },
+    "journal/nature-2col/sem.png": {
+      "sha1": "418b9a3182e2adda19112d7d535ea0098298a2b4",
+      "bytes": 213435
+    },
+    "journal/nature-2col/sem.svg": {
+      "sha1": "ebb45fe46a2ec01c16e4d4aa9d72e8cb74cb36d6",
+      "bytes": 19158
+    },
+    "lavaan_sem.pdf": {
+      "sha1": "f1a0f2d4f3a5f6004903845644e801e59e4ec4ab",
+      "bytes": 19287
+    },
+    "lavaan_sem.svg": {
+      "sha1": "7f2aea90ec78cd1c677af0f49533b308aad49927",
+      "bytes": 30953
+    },
+    "lenet.pdf": {
+      "sha1": "d42f0abdd5e34b8d5e808a3fbc214af4981f1f3f",
+      "bytes": 22822
+    },
+    "lenet.svg": {
+      "sha1": "8901a4910eb80efd01eee11a623a6f030c28618a",
+      "bytes": 42143
+    },
+    "m_bias.pdf": {
+      "sha1": "587ce37bee979b3c50ffa8b8fd8160ed2b870c3f",
+      "bytes": 15213
+    },
+    "m_bias.svg": {
+      "sha1": "7f1279ed7595ac70e0dbf9662998f2482f29b330",
+      "bytes": 18663
+    },
+    "markov.pdf": {
+      "sha1": "72211250c7b57fac171c407abb77c3612ce6e96d",
+      "bytes": 13988
+    },
+    "markov.svg": {
+      "sha1": "90992c5fc9303e88f024672f196f7d3f9ceef678",
+      "bytes": 14540
+    },
+    "mediation.pdf": {
+      "sha1": "5a45d22502eb6cbc2dfc5c9501e0f07a1441bb9d",
+      "bytes": 20879
+    },
+    "mediation.svg": {
+      "sha1": "057ef77e04b0c0a63c02bf02194d10d30ef276b4",
+      "bytes": 36959
+    },
+    "ml_math.pdf": {
+      "sha1": "ea14f9f52369571231b15834b7eda63c02cb0f78",
+      "bytes": 24351
+    },
+    "ml_math.svg": {
+      "sha1": "d519d2c707009e5be8b552cd6efd2f74d921ba4e",
+      "bytes": 28948
+    },
+    "naturality_square.pdf": {
+      "sha1": "3003c28cb580d99a772f5b4c748b3ff9f2496a73",
+      "bytes": 13415
+    },
+    "naturality_square.svg": {
+      "sha1": "105415cdb96e88426bd5ffebae438b40f7c2a570",
+      "bytes": 10712
+    },
+    "neural_net.pdf": {
+      "sha1": "f7aad83c64d2d1940af0b50f07224c484204f6fd",
+      "bytes": 17891
+    },
+    "neural_net.svg": {
+      "sha1": "37794617d2db4f3de67b7277a09bede1772bd620",
+      "bytes": 28377
+    },
+    "nfa_epsilon.pdf": {
+      "sha1": "4fce4d3b02df78200e9c35416f5a4db89afc789c",
+      "bytes": 14954
+    },
+    "nfa_epsilon.svg": {
+      "sha1": "8e636a8ee623ff54b50fb1c7820622a0a2806c08",
+      "bytes": 11596
+    },
+    "pathway.pdf": {
+      "sha1": "0efdad25389f943531208e66ef852c97bd729d2f",
+      "bytes": 15972
+    },
+    "pathway.svg": {
+      "sha1": "45cc7e20814ea70e68fed062739171c8c095f0d3",
+      "bytes": 19331
+    },
+    "prisma.pdf": {
+      "sha1": "8a0ae59df97d00230adfc580fcb930a6582f4678",
+      "bytes": 20078
+    },
+    "prisma.svg": {
+      "sha1": "71fac89e89667c85b8dc5d3e61e78431b07ca0d3",
+      "bytes": 33167
+    },
+    "resnet_block.pdf": {
+      "sha1": "f4323d96b26171c3845a8e0d57c121da55d6c0b9",
+      "bytes": 23055
+    },
+    "resnet_block.svg": {
+      "sha1": "4d15dd3f602a3408ab4d5d0140a7c45c940dff6a",
+      "bytes": 36294
+    },
+    "sem.pdf": {
+      "sha1": "fca82a2ff23674c23d84e5dd8932b416efd3d8b2",
+      "bytes": 15426
+    },
+    "sem.svg": {
+      "sha1": "0a7b85d7f8d18c8a0fb16a84eb91cd3ce46575f9",
+      "bytes": 19147
+    },
+    "sem_identification.pdf": {
+      "sha1": "7530a8106fbdc5982ed3735941d93d3a5c9b8fc0",
+      "bytes": 18121
+    },
+    "sem_identification.svg": {
+      "sha1": "52f4bc26eeb6a97db0fe03f44604b2f851214abb",
+      "bytes": 25963
+    },
+    "simulate/deuteranopia/causal_dag.png": {
+      "sha1": "53a710a097ef77315b5e35ecbdc9ec1a2676fd76",
+      "bytes": 161354
+    },
+    "simulate/grayscale/causal_dag.png": {
+      "sha1": "be5586f7b626d2014eddeef82f44271461220e96",
+      "bytes": 142782
+    },
+    "simulate/protanopia/causal_dag.png": {
+      "sha1": "74543e33a2b5fba9fe7788817807326ee87d2108",
+      "bytes": 161508
+    },
+    "simulate/tritanopia/causal_dag.png": {
+      "sha1": "84bbcd2e7ceeec2e92e2f63dc45020e7d7a34603",
+      "bytes": 158937
+    },
+    "theme/academic_blue/lenet.png": {
+      "sha1": "4dd4b5de753d094ce7c600056545ccc72690667f",
+      "bytes": 192677
+    },
+    "theme/dark_slate/causal_dag.png": {
+      "sha1": "7e526a96c582704796e38e14ad0d227139eb3f4d",
+      "bytes": 175508
+    },
+    "theme/publication_bw/causal_dag.png": {
+      "sha1": "e2b6bbe399b4744310728e297fcada786a82c74d",
+      "bytes": 145984
+    },
+    "transformer_block.pdf": {
+      "sha1": "247c5422a8ad520e18f50c9f8903b67598dd205d",
+      "bytes": 24284
+    },
+    "transformer_block.svg": {
+      "sha1": "130f8b50b8d58af7eec76f18239894df81f4dbfa",
+      "bytes": 43178
+    },
+    "unet_mini.pdf": {
+      "sha1": "6093e5501cfabec62b2d4983e69dfe5a3153d90e",
+      "bytes": 25565
+    },
+    "unet_mini.svg": {
+      "sha1": "0fbb41e67ceeffd610cce217efd009936a0dedf9",
+      "bytes": 56887
+    },
+    "universal_property.pdf": {
+      "sha1": "4923e857d89fe51edb909205646a8b68a2306350",
+      "bytes": 15731
+    },
+    "universal_property.svg": {
+      "sha1": "1df74feefc841956f2db29b2ea60cc3bfad4e8fb",
+      "bytes": 13837
+    }
+  }
+}

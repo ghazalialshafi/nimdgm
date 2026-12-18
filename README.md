@@ -5,6 +5,7 @@
 <p align="center">
   <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-2ea44f"></a>
   <img alt="Nim 2" src="https://img.shields.io/badge/Nim-%E2%89%A5%202.0-ffe953?logo=nim&logoColor=white&labelColor=3b3b3b">
+  <a href="https://github.com/ghazalialshafi/nimdgm/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/ghazalialshafi/nimdgm/actions/workflows/ci.yml/badge.svg"></a>
   <img alt="Pure Nim, libc and libm only" src="https://img.shields.io/badge/dependencies-none-blue">
   <img alt="Output formats" src="https://img.shields.io/badge/output-PNG%20%C2%B7%20GIF%20%C2%B7%20SVG%20%C2%B7%20PDF-8250df">
   <img alt="Verified against dagitty and lavaan" src="https://img.shields.io/badge/verified%20against-dagitty%20%C2%B7%20lavaan-d73a4a">
@@ -85,11 +86,14 @@ cd nimdgm
 bin/nimdgm examples/causal_dag.dgm figure.png
 bin/nimdgm examples/causal_dag.dgm figure.pdf      # vector, fonts embedded
 bin/nimdgm --theme=publication_bw examples/sem.dgm sem.svg
+bin/nimdgm --preset=nature-1col --lint examples/sem.dgm fig.pdf   # exactly 89 mm wide, checked at that size
 ```
 
 The format comes from the output extension (`.png`, `.gif`, `.svg`, `.pdf`). Useful options: `--scale=N` (pixel scale for PNG/GIF),
 `--theme=NAME` (`okabe_ito`, `publication_bw`, `academic_blue`, `dark_slate`), `--analyze=LIST` and `--report` (causal / SEM analysis),
-`--max-pixels=N`, `--colors=N` (palette PNG). `bin/nimdgm --help` lists everything.
+`--max-pixels=N`, `--colors=N` (palette PNG). For papers: `--width=85mm` / `--preset=NAME` / `--dpi=N` fit the figure to a physical size,
+`--lint` checks text and line size in points, contrast and overlaps at that size, and `--simulate=deuteranopia|...|grayscale` previews colour-vision
+deficiency ([docs/journal.md](docs/journal.md)). `bin/nimdgm --help` lists everything.
 
 **As a library** (Nim):
 
@@ -204,6 +208,7 @@ draws every one of them so the figure is the model that would actually be fitted
 | **Nodes and edges** | rectangles, rounded, ovals, circles, diamonds, triangles, hexagons, record cards with sections; roles (latent, observed, exposure, outcome, confounder, adjusted, process, decision); directed, bidirectional, undirected, inhibition, self-loops, dashed/dotted/double lines, many arrowheads |
 | **Text** | LaTeX subset in every label, wrapped text, emoji, serif/italic maths faces, automatic legend |
 | **Outputs** | PNG (truecolour or palette), GIF, SVG (outlined or live text), **PDF** (vector, subset TrueType fonts, `ToUnicode`, gradients, soft masks) |
+| **Journal figures** | fit to a width in mm / in / pt with exact PDF and SVG page size and PNG dpi; presets for Nature and IEEE column widths; lint for text and line size in pt, WCAG contrast, overlaps; colour-vision and grayscale previews ([docs/journal.md](docs/journal.md)) |
 | **Analysis** | causal DAGs and SEM identification, drawn on the figure |
 | **Importers** | dagitty graphs, lavaan model strings (more are planned, see the [roadmap](docs/ROADMAP.md)) |
 | **ML** | layer-list DSL with shape inference and parameter counts for Conv, Linear, attention, normalisation, pooling, skip links |
@@ -219,11 +224,16 @@ Generating figures is easy to get subtly wrong, so the numeric parts are tested 
 * **SEM vs [lavaan](https://lavaan.ugent.be)**: 0 disagreements on about 4,900 random models (degrees of freedom, identification, rank deficiency).
 * **PDF output** renders the same in MuPDF, PDFium (Chrome) and Poppler, and passes qpdf; fonts are checked with fontTools.
 * **Performance work is exact**: layout and image output are byte-identical to the unoptimised code (differential tests on 78 generated graphs plus all examples).
-* **225 tests** in seven suites run with plain `nim c -r` (see [CONTRIBUTING.md](CONTRIBUTING.md)). The oracles are optional development tools in [`tools/`](tools).
+* **Golden images**: the PNG of every example is compared pixel by pixel with the committed image, and 63 more outputs (SVG, PDF, journal-sized figures, previews, lint reports)
+  by hash. The harness was checked by mutation: a 0.1 px stroke change, a 1 % title change and a 0.01 % PDF scale change are all caught ([docs/testing.md](docs/testing.md)).
+* **Journal checks are checked too**: lint text sizes against the font sizes a PDF reader reports (42 renders, 0 differences), contrast ratios against a separate WCAG library
+  (103 ratios, 0 differences), colour-vision models against `colorspacious` (12,288 colours, identical), PDF page size against MuPDF.
+* **268 tests** in nine suites (`tools/run_tests.sh` prints the counts). The oracles are optional development tools in [`tools/`](tools).
 
-Honest limits: layout quality was judged by eye on the examples (there is no benchmark against Graphviz or TikZ yet), edge routing
-ignores obstacles other than nodes for arcs, the LaTeX support is a subset, and local identification does not prove global
-identification. [docs/ROADMAP.md](docs/ROADMAP.md) lists what is planned and what is deliberately out of scope.
+Honest limits: layout quality is protected against regressions by the golden images but was judged by eye (there is no benchmark against Graphviz or TikZ yet),
+edge routing ignores obstacles other than nodes for arcs (the lint reports edges that run through nodes), the LaTeX support is a subset, local identification does not
+prove global identification, the journal presets cover only Nature and IEEE and must be checked against your journal's current rules, and the CI workflow has not run on
+GitHub yet. [docs/ROADMAP.md](docs/ROADMAP.md) lists what is planned and what is deliberately out of scope.
 
 ## Performance
 
@@ -246,6 +256,8 @@ One core of a small sandbox; see [docs/performance.md](docs/performance.md) for 
 | [docs/causal.md](docs/causal.md) | causal analysis and the dagitty importer |
 | [docs/sem.md](docs/sem.md) | SEM identification and the lavaan importer |
 | [docs/pdf.md](docs/pdf.md) | PDF export |
+| [docs/journal.md](docs/journal.md) | journal sizes and presets, figure lint, colour-vision previews |
+| [docs/testing.md](docs/testing.md) | test suites and the golden-image harness |
 | [docs/themes.md](docs/themes.md) | themes and colour |
 | [docs/performance.md](docs/performance.md) | benchmarks and what makes it fast |
 | [docs/architecture.md](docs/architecture.md), [docs/extending.md](docs/extending.md) | internals and plugins |
@@ -260,7 +272,8 @@ src/diagrams/  plugins: native language, network language, dagitty and lavaan im
 dagre_nim/     the layered-layout library
 fonts/         DejaVu, Noto Color Emoji (with licences)
 examples/      the sources and renders shown above
-tests/  tools/  test suites; optional benchmark, oracle and gallery tools
+tests/  tools/  test suites, golden-image tool; optional benchmark, oracle and gallery tools
+.github/       CI workflow
 ```
 
 ## Contributing

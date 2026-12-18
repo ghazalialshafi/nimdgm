@@ -8,11 +8,14 @@ the default must stay dependency-free.
 ## A. Publishing blockers (without these, figures cannot go into a paper)
 1. ~~Vector PDF export with embedded fonts~~ **done in 0.7.0** (`docs/pdf.md`: subset TrueType, selectable text, gradients, soft masks).
    Still open: **TikZ export** for LaTeX users, EPS, PDF/A + tagged PDF, CFF fonts, scale-to-fit for pages above 14,400 pt.
-2. **Journal presets**: `--width 85mm|180mm`, `--dpi`, minimum font size, automatic scale-to-fit, consistent line weights.
+2. ~~**Journal presets**~~ **done in 0.11.0** (`docs/journal.md`): `--width` / `--height` / `--margin` / `--dpi` with units, exact PDF / SVG page size, PNG `pHYs`,
+   presets for Nature and IEEE column widths, minimum / maximum font and line lints. Still open: more presets (each needs a primary source), a "preferred line weight"
+   normaliser, automatic relayout (wrapping) to reach a minimum font size instead of only reporting it.
 3. **Figure composition**: panels (A, B, C) with shared legend, common scale, panel letters; free **annotations** (callouts, brackets,
    braces, notes, p-values, scale bars).
-4. **Accessibility and checks**: colour-vision-deficiency and grayscale preview, WCAG contrast lint, minimum-font lint, overlap/crossing
-   lint, SVG `<title>/<desc>` alt text.
+4. ~~**Accessibility and checks**~~ mostly **done in 0.11.0**: colour-vision and grayscale preview (PNG / GIF), WCAG contrast lint, minimum-font / line lint, overlap and
+   edge-through-node lint. Still open: SVG `<title>/<desc>` alt text, a lint that finds meaning carried by colour alone, CVD preview for SVG / PDF, tolerance-based
+   (not only exact) golden comparison for SVG / PDF.
 5. **Layout lock**: persist manual nudges in a sidecar file so a figure does not reshuffle when the graph changes.
 
 ## B. Domain intelligence (what generic tools do not do; the real differentiator)
@@ -57,15 +60,16 @@ CLI watch mode; browser playground (check whether the engine compiles with Nim's
 wrappers; GitHub Action; VS Code extension (syntax + live preview); docs site with a gallery; formal DSL grammar and error codes.
 
 ## H. Quality system (do this early)
-* **Golden-image tests** (stored PNG/SVG hashes with tolerance) and a **gallery of real published figures** reproduced with nimdgm.
+* ~~**Golden-image tests**~~ **done in 0.11.0** (`docs/testing.md`: pixel comparison against `examples/*.png`, fingerprints for 63 more outputs, determinism tests, diff pictures,
+  mutation-checked). Still open: a **gallery of real published figures** reproduced with nimdgm; confirming the fingerprints on macOS / Windows.
 * **Benchmarks** against Graphviz / ggdag / TikZ (look, speed, determinism) and ~~performance on 1,000+ node graphs~~ **measured and fixed in 0.10.0** (`docs/performance.md`: quadratic label/arc/container
   placement made near-linear, streaming banded PNG with flat memory, pixel guard). Still open: Graphviz/ggdag/TikZ comparison, golden
   images for the look of the figures, multithreaded rasterising, `bidir`/`nested` at 5,000 nodes, GIF/palette memory.
 * Layout **fuzzing** and property tests (no overlaps, labels clear, deterministic output).
-* Licence audit of every bundled font; CI; semantic versioning; nimble package.
+* Licence audit of every bundled font; ~~CI~~ workflow written in 0.11.0 (`.github/workflows/ci.yml`) but **not yet run on GitHub**; semantic versioning; nimble package.
 
 ## Suggested order
-1. H (golden images + performance) and A1/A2 (PDF + journal presets): credibility and publishability.
+1. ~~H (golden images + performance) and A1/A2 (PDF + journal presets)~~: done (0.7.0 to 0.11.0). Next in this group: run CI on GitHub, A4 leftovers.
 2. B + C for causal DAGs / SEM and ML (dagitty, lavaan, Keras summary importers + adjustment sets + FLOPs).
 3. D for mathematics and ML (Hasse + trees + proof trees; block macros; Bayesian nets with plates).
 4. A3 (panels + annotations) and E (orthogonal routing / ports).

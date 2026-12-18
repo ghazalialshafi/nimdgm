@@ -4,12 +4,12 @@
 ## Text in, picture out:
 ##   renderDiagramToFile(readFile("model.nim.dgm"), "model.png", "fonts/DejaVuSans.ttf")
 ## Or build the IR in code with the fluent API (core/builder) and call renderGraphToFile.
-import core/[ir, geometry, names, themes, shapes, builder, layout_driver, painter, legend, render, causal, causal_apply, sem, sem_apply]
+import core/[ir, geometry, names, themes, shapes, builder, layout_driver, painter, legend, render, causal, causal_apply, sem, sem_apply, lint, journal]
 import diagrams/[plugin, native, mlarch, dagitty, lavaan]
-import engine/[color, png, gif]
-export ir, geometry, names, themes, shapes, builder, layout_driver, painter, legend, render, causal, causal_apply, sem, sem_apply, plugin, native, mlarch, dagitty, lavaan, color, png, gif
+import engine/[color, png, gif, cvd]
+export ir, geometry, names, themes, shapes, builder, layout_driver, painter, legend, render, causal, causal_apply, sem, sem_apply, lint, journal, plugin, native, mlarch, dagitty, lavaan, color, png, gif, cvd
 
-const nimdgmVersion* = "0.10.0"
+const nimdgmVersion* = "0.11.0"
 
 proc parseToGraph*(text: string): tuple[graph: GraphIR, post: PostLayoutHook] =
   ## Picks the matching plugin, parses, and returns the plugin's post-layout hook (nil if none).
@@ -54,3 +54,15 @@ proc renderDiagramToFile*(text, outputPath, fontPath: string, scale = 2.0, emoji
   o.fontPath = fontPath; o.scale = scale; o.emojiFontPath = emojiFontPath; o.themeName = themeName
   o.colors = colors; o.svgLiveText = svgText
   renderGraphToFile(g, outputPath, o, post)
+
+proc renderDiagramWith*(text, outputPath: string, opts: RenderOptions) =
+  ## Like `renderDiagramToFile` but takes the full option set (figure width / height / dpi, margins, colour-vision preview ...).
+  var (g, post) = parseToGraph(text)
+  renderGraphToFile(g, outputPath, opts, post)
+
+proc lintDiagram*(text: string, opts: RenderOptions, lo = defaultLintOptions(), analyses: openArray[string] = []): LintReport =
+  ## Lays the diagram out at the size `opts` asks for (widthPx, heightPx, marginPx) and checks it: text and line sizes in points,
+  ## WCAG contrast, overlaps, edges through nodes. Nothing is rasterised.
+  var (g, post) = parseToGraph(text)
+  g.addAnalyses(analyses)
+  lintGraph(g, opts, lo, post)

@@ -129,17 +129,20 @@ proc paintBox*(scene: Pvg_Paint, b: Box, ox, baseline: float, color: Color) =
     of ikGlyph: drawGlyphRun(scene, it.text, ox + it.x, baseline + it.y, it.size, it.slot, color)
     of ikRule:
       let sh = pvg_shape_new()
+      sh.glyph = true
       discard pvg_shape_append_rect(sh, cfloat(ox + it.x), cfloat(baseline + it.y), cfloat(it.w), cfloat(it.h), 0, 0, true)
       discard pvg_shape_set_fill_color(sh, color.r, color.g, color.b, 255)
       discard pvg_scene_add(scene, sh)
     of ikDot:
       let sh = pvg_shape_new()
+      sh.glyph = true
       discard pvg_shape_append_circle(sh, cfloat(ox + it.x), cfloat(baseline + it.y), cfloat(it.w), cfloat(it.w), true)
       discard pvg_shape_set_fill_color(sh, color.r, color.g, color.b, 255)
       discard pvg_scene_add(scene, sh)
     of ikPath:
       if it.path.len == 0: continue
       let sh = pvg_shape_new()
+      sh.glyph = true
       discard pvg_shape_move_to(sh, cfloat(ox + it.path[0].p0.x), cfloat(baseline + it.path[0].p0.y))
       var cur = it.path[0].p0
       for c in it.path:

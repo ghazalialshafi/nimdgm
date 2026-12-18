@@ -284,6 +284,7 @@ proc paintEdge*(scene: Pvg_Paint, e: Edge, th: Theme, bgOverride = none(Color)) 
     let core = pvg_shape_new()
     cubicPath(core, p)
     setStroke(core, bg, lw * 1.3)
+    core.tag = "mask"                                   # not content: it only hollows out the wide stroke
     discard pvg_scene_add(scene, core)
   else:
     let sh = pvg_shape_new()
@@ -322,6 +323,11 @@ proc paintEdgeLabel*(scene: Pvg_Paint, g: GraphIR, e: Edge, th: Theme) =
 
 const TitleBand* = 38.0
 
+proc tagNew*(scene: Pvg_Paint, first: int, tag: string) =
+  ## Names the elements added to `scene` since index `first` (diagnostics only; used by the figure lints).
+  for i in first ..< scene.kids.len:
+    if scene.kids[i].tag.len == 0: scene.kids[i].tag = tag
+
 proc paintGraph*(g: GraphIR, th: Theme): tuple[scene: Pvg_Paint, bounds: Rect] =
   ## Paints a laid-out graph in graph coordinates; `bounds` includes the title band.
   let scene = pvg_scene_new()
@@ -336,17 +342,31 @@ proc paintGraph*(g: GraphIR, th: Theme): tuple[scene: Pvg_Paint, bounds: Rect] =
       cur = if o.isNil: "" else: o.parent
     depth.add (d, c)
   depth.sort(proc(a, b: (int, Container)): int = cmp(a[0], b[0]))
-  for (_, c) in depth: paintContainer(scene, c, th)
+  for (_, c) in depth:
+    let first = scene.kids.len
+    paintContainer(scene, c, th)
+    tagNew(scene, first, "container " & c.id)
   for n in g.nodes:
+    var first = scene.kids.len
     paintNode(scene, n, th)
+    tagNew(scene, first, "node " & n.id)
     if n.start:
       var e = newEdge("start", n.id)
       e.path = startArrow(n, g.direction)
+      first = scene.kids.len
       paintEdge(scene, e, th)
+      tagNew(scene, first, "start arrow of " & n.id)
   for e in g.edges:
+    let first = scene.kids.len
     paintEdge(scene, e, th, (if e.path.len > 0: some(labelBackground(g, th, e.path.pathPointAt(0.5).pos)) else: none(Color)))
-  for e in g.edges: paintEdgeLabel(scene, g, e, th)
+    tagNew(scene, first, "edge " & e.source & " -> " & e.target)
+  for e in g.edges:
+    let first = scene.kids.len
+    paintEdgeLabel(scene, g, e, th)
+    tagNew(scene, first, "label of " & e.source & " -> " & e.target)
   var b = g.bounds
+  let titleFirst = scene.kids.len
+  defer: tagNew(scene, titleFirst, "title")
   if g.title.len > 0:
     let sz = th.fontSize * 1.3
     var tw = 0.0
